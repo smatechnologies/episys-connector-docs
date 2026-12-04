@@ -10,6 +10,20 @@ tags:
 
 # Episys Connector release notes
 
+## 26
+
+### 26.00.00
+
+2026 December
+
+- **Fixed** an issue where `LookForReport` stopped at the first matching batch output file in `/SYM/SYMnnn/REPORT`. The utility now searches all matching batch output files, so the optional occurrence argument returns the correct sequence number for the second and later occurrences of a report name.
+- **Fixed** an issue where `LookForReport` could end with exit code `1` and no error message while it scanned a REPORT directory that holds large print files. The utility now reads each batch output file one line at a time, so memory use stays flat regardless of file size.
+- **Fixed** an issue where `LookForReport` returned `10` (Report not found) when the REPORT directory exists but cannot be read. The utility now returns `-9` (Invalid Symitar REPORT directory).
+- **Fixed** an issue where `LookForReport` stopped with `can't open` and exit code `-1` when the number of matching batch output files reached the open-file limit of the operating system (2,000 by default on AIX). The utility now keeps at most one report file open at a time, so the scan no longer depends on the open-file limit.
+- **Changed** `LookForReport` to skip a file that is removed from the REPORT directory during a scan and to write a message to the log. Previously, the utility returned `-1` and stopped the search.
+
+---
+
 ## 22
 
 ### 22.00.0100
