@@ -401,7 +401,7 @@ This program takes a variable number of arguments. The first six required argume
 
 :::info Note
 
-This program only finds the last occurrence of the batch output file. If the batch output file exists but the report name does not, the program fails. If the Symitar job runs multiple times per day, run this job immediately after the run whose output you need.
+The six-argument form returns the most recent batch output file for the job file. The seven- and eight-argument forms search all matching batch output files, newest first, and count the occurrence across them. If the report name does not exist in any matching file, the program fails with return code `10`. If the Symitar job runs multiple times per day, run this job immediately after the run whose output you need.
 
 :::
 
